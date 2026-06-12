@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVKK Aydınlatma Metni — 3dhizmetler</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .legal { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem; }
+    .legal h1 { font-family: var(--font-display); font-size: 1.9rem; margin-bottom: 1.5rem; }
+    .legal h2 { font-family: var(--font-display); font-size: 1.2rem; margin: 1.75rem 0 0.6rem; }
+    .legal p, .legal li { color: var(--ink); font-size: 0.97rem; }
+    .legal ul { padding-left: 1.3rem; margin: 0.5rem 0; }
+    .legal .draft-note { background: #FFF3EC; border: 2px dashed var(--accent); border-radius: 6px; padding: 1rem; margin-bottom: 2rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>3d<span class="brand-accent">hizmetler</span></a>
+  </header>
+
+  <main class="legal">
+    <p class="gcode">; KVKK AYDINLATMA METNI — TASLAK v1</p>
+    <h1>Kişisel Verilerin Korunması Aydınlatma Metni</h1>
+
+    <div class="draft-note">
+      <strong>⚠ TASLAK:</strong> Bu metin teknik altyapıya uygun olarak hazırlanmış bir şablondur.
+      Yayına alınmadan önce veri sorumlusu bilgileri doldurulmalı ve bir hukuk danışmanı tarafından
+      gözden geçirilmelidir.
+    </div>
+
+    <h2>1. Veri Sorumlusu</h2>
+    <p>[Şirket/Şahıs Unvanı], [Adres], [MERSİS/Vergi No] — bundan böyle "3dhizmetler" olarak anılacaktır.</p>
+
+    <h2>2. İşlenen Kişisel Veriler</h2>
+    <ul>
+      <li><strong>Kimlik ve iletişim:</strong> ad soyad, telefon numarası, e-posta adresi</li>
+      <li><strong>Müşteri işlem verileri:</strong> sipariş içeriği, proje notları, yüklenen 3D model dosyaları (.stl/.obj)</li>
+      <li><strong>İşlem güvenliği:</strong> IP adresi, onay kayıtları (tarih/saat damgalı)</li>
+    </ul>
+
+    <h2>3. İşleme Amaçları ve Hukuki Sebep</h2>
+    <p>Verileriniz; teklif hazırlama, sipariş alma, üretim, teslimat ve iletişim süreçlerinin yürütülmesi amacıyla,
+    KVKK m.5/2-c (sözleşmenin kurulması ve ifası) ve m.5/2-f (meşru menfaat) hukuki sebeplerine dayanılarak işlenir.</p>
+
+    <h2>4. Verilerin Aktarıldığı Taraflar</h2>
+    <p>Yüklediğiniz model dosyaları ve sipariş bilgileri, dosya saklama amacıyla <strong>Google Drive</strong>
+    (Google LLC — yurt dışı sunucular) üzerinde; sipariş kayıtları hizmet sağlayıcımızın sunucusunda saklanır.
+    Sipariş bildirimleri işletme sahibine e-posta ve Telegram üzerinden iletilir. Klasör adlandırmasında
+    adınız ve proje adınız kullanılır.</p>
+
+    <h2>5. Saklama Süresi</h2>
+    <p>Sipariş ve dosya verileri, sipariş tamamlandıktan sonra en fazla [X ay/yıl] süreyle saklanır ve ardından silinir.
+    Talebiniz hâlinde daha erken silinebilir.</p>
+
+    <h2>6. Haklarınız (KVKK m.11)</h2>
+    <p>Verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini isteme, aktarıldığı üçüncü
+    kişileri öğrenme ve zarara uğramanız hâlinde tazminat talep etme haklarına sahipsiniz. Başvurularınızı
+    [e-posta adresi] üzerinden iletebilirsiniz.</p>
+
+    <p style="margin-top:2rem"><a href="index.html">← Ana sayfaya dön</a></p>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="y"></span> 3dhizmetler</p>
+  </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>

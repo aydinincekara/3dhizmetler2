@@ -1,0 +1,292 @@
+/* ============================================================
+   3dhizmetler — Modül 1: Statik Arayüz
+   Tasarım dili: milimetrik teknik çizim kâğıdı + filament turuncusu
+   ============================================================ */
+
+:root {
+  --paper: #F5F7FA;        /* mühendislik beyazı */
+  --grid: #DCE4EE;         /* milimetrik çizgi */
+  --ink: #16243A;          /* mürekkep mavisi */
+  --slate: #5A6B80;        /* ikincil metin */
+  --accent: #FF5A1F;       /* filament turuncusu */
+  --accent-dark: #D9430E;
+  --wa: #1FAF5E;           /* WhatsApp yeşili */
+  --wa-dark: #178A4A;
+  --card: #FFFFFF;
+  --radius: 6px;
+  --maxw: 1080px;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--paper);
+  /* milimetrik kâğıt dokusu */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  line-height: 1.6;
+}
+
+a { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- G-code etiketleri (imza öğesi) ---------- */
+.gcode {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Üst bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(245, 247, 250, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
+  color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+}
+.brand-accent { color: var(--accent); }
+.brand-mark {
+  width: 14px; height: 14px; background: var(--accent);
+  /* katman çizgili kare */
+  background-image: repeating-linear-gradient(180deg, transparent 0 2px, rgba(255,255,255,.55) 2px 3px);
+}
+.topnav { display: flex; gap: 1.1rem; margin-left: auto; }
+.topnav a {
+  font-size: 0.92rem; font-weight: 500; color: var(--ink);
+  text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px;
+}
+.topnav a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- Butonlar ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-display); font-weight: 600; font-size: 1rem;
+  padding: 0.8rem 1.4rem; border-radius: var(--radius);
+  text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.88rem; }
+.btn .ico { width: 1.15em; height: 1.15em; fill: currentColor; }
+
+.btn-wa { background: var(--wa); color: #fff; box-shadow: 0 3px 0 var(--wa-dark); }
+.btn-wa:hover { background: var(--wa-dark); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 3px 0 var(--accent-dark); }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- Hero ---------- */
+.hero {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 5.5rem 1.25rem 4rem;
+}
+.hero-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.04;
+  text-transform: none; margin-bottom: 1.25rem;
+}
+.hero-title span { display: block; }
+
+/* Katman (layer) efekti: ekstrüzyon hissi veren çift gölge */
+.layer-stack { position: relative; }
+.layer-stack.accent { color: var(--accent); }
+.layer-stack::after {
+  content: attr(data-text);
+  position: absolute; left: 3px; top: 3px; z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--grid);
+}
+
+.hero-sub { max-width: 560px; font-size: 1.1rem; color: var(--slate); margin-bottom: 1.75rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.5rem; }
+
+.hero-specs {
+  display: flex; flex-wrap: wrap; gap: 0;
+  border: 2px solid var(--ink); background: var(--card);
+  max-width: 720px;
+}
+.spec { flex: 1 1 200px; padding: 0.85rem 1.1rem; border-right: 1px solid var(--grid); }
+.spec:last-child { border-right: none; }
+.spec-k { display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--slate); }
+.spec-v { font-weight: 600; font-size: 0.95rem; }
+
+/* ---------- Bölümler ---------- */
+.section { max-width: var(--maxw); margin: 0 auto; padding: 3.5rem 1.25rem; }
+.section-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.3rem); margin-bottom: 1.75rem;
+}
+
+/* Hizmet kartları */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.card {
+  background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius);
+  padding: 1.5rem; position: relative; overflow: hidden;
+}
+.card::before {
+  /* üst kenarda katman şeridi */
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 14px, var(--accent-dark) 14px 16px);
+}
+.card-glyph { font-size: 1.6rem; color: var(--accent); margin-bottom: 0.5rem; }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem; }
+.card p { color: var(--slate); font-size: 0.97rem; }
+.card-meta { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); }
+
+/* Yer tutucu paneller (Modül 2) */
+.placeholder-panel {
+  border: 2px dashed var(--slate); border-radius: var(--radius);
+  background: rgba(255,255,255,0.6);
+  min-height: 220px; display: grid; place-items: center;
+  text-align: center; padding: 2rem; position: relative;
+}
+.placeholder-text { color: var(--slate); font-size: 1rem; }
+
+/* Galeri */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.gallery-item { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.gallery-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.gallery-item figcaption { padding: 0.6rem 0.8rem; font-family: var(--font-mono); font-size: 0.78rem; }
+
+/* İş ortakları */
+.partners-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+}
+.partners-strip img {
+  height: 52px; width: auto; background: var(--card);
+  border: 1px solid var(--grid); border-radius: var(--radius);
+  padding: 0.5rem 1rem; filter: grayscale(1); opacity: 0.85; transition: .15s;
+}
+.partners-strip img:hover { filter: none; opacity: 1; }
+
+/* İletişim formu */
+.section-contact { max-width: 760px; }
+.contact-form { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.75rem; display: grid; gap: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.contact-form label { display: grid; gap: 0.35rem; font-weight: 500; font-size: 0.93rem; }
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  font: inherit; padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--slate); border-radius: var(--radius); background: var(--paper);
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); outline: none; }
+.check { display: flex !important; gap: 0.6rem; align-items: flex-start; font-weight: 400 !important; font-size: 0.88rem !important; }
+.check input { margin-top: 0.25rem; accent-color: var(--accent); }
+.form-note { font-family: var(--font-mono); font-size: 0.82rem; min-height: 1.2em; }
+.form-note.ok { color: var(--wa-dark); }
+.form-note.err { color: var(--accent-dark); }
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 2px solid var(--ink);
+  background: var(--card);
+  padding: 1.5rem 1.25rem; text-align: center; font-size: 0.9rem;
+}
+.footer .gcode { margin: 0.4rem 0 0; }
+
+/* ---------- Yüzen WhatsApp ---------- */
+.wa-float {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--wa); display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgba(22, 36, 58, 0.3);
+  animation: waPulse 2.4s ease-in-out infinite;
+}
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+.wa-float:hover { background: var(--wa-dark); }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(22,36,58,.3), 0 0 0 0 rgba(31,175,94,.45); }
+  50%      { box-shadow: 0 4px 14px rgba(22,36,58,.3), 0 0 0 12px rgba(31,175,94,0); }
+}
+
+/* ---------- Modül gizleme ---------- */
+[data-module].is-off { display: none !important; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 720px) {
+  .topnav { display: none; } /* tek sayfa: mobilde kaydırma yeterli, WA butonu kalır */
+  .form-row { grid-template-columns: 1fr; }
+  .hero { padding-top: 3.5rem; }
+}
+
+/* ============================================================
+   MODÜL 2 — 3D Görüntüleyici ve Fiyat Hesaplayıcı
+   ============================================================ */
+
+/* Yükleme alanı */
+.viewer-wrap { display: grid; gap: 1rem; }
+.drop-zone {
+  display: grid; justify-items: center; gap: 0.4rem;
+  border: 2px dashed var(--ink); border-radius: var(--radius);
+  background: var(--card); padding: 2.2rem 1.5rem;
+  text-align: center; cursor: pointer; transition: .15s;
+}
+.drop-zone:hover, .drop-zone.is-drag { border-color: var(--accent); background: #FFF7F2; }
+.drop-zone.is-loaded { padding: 1rem; }
+.drop-zone .drop-icon { font-size: 2rem; color: var(--accent); line-height: 1; }
+.drop-zone span { color: var(--slate); font-size: 0.9rem; }
+.drop-zone .gcode { margin: 0.3rem 0 0; font-size: 0.7rem; }
+
+.viewer-error {
+  display: none; color: var(--accent-dark);
+  font-family: var(--font-mono); font-size: 0.85rem;
+  border-left: 3px solid var(--accent-dark); padding-left: 0.7rem;
+}
+
+/* Canvas */
+.viewer-canvas { display: none; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; min-height: 380px; background: var(--paper); }
+.viewer-canvas.is-active { display: block; }
+.viewer-canvas canvas { display: block; width: 100% !important; }
+
+.model-stats { display: none; }
+.model-stats.is-visible { display: flex; }
+
+/* Fiyat paneli */
+.pricing-panel { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.75rem; }
+.pricing-hint { color: var(--slate); }
+.pricing-body { display: none; }
+.pricing-panel.is-ready .pricing-hint { display: none; }
+.pricing-panel.is-ready .pricing-body { display: grid; gap: 1.25rem; }
+
+.pricing-row { display: grid; gap: 0.5rem; }
+.pricing-label { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+  padding: 0.5rem 1.1rem; border-radius: var(--radius);
+  border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer;
+  transition: .12s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.is-sel { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 0 var(--accent-dark); }
+
+.resin-note { font-size: 0.85rem; color: var(--slate); border-left: 3px solid var(--accent); padding-left: 0.7rem; }
+
+.price-display { display: grid; gap: 0.2rem; padding: 1rem 1.2rem; border: 2px solid var(--ink); background: var(--paper); }
+.price-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); color: var(--accent-dark); }
+.price-detail { font-family: var(--font-mono); font-size: 0.8rem; color: var(--slate); }
+.price-disclaimer { font-size: 0.82rem; color: var(--slate); }

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3dhizmetler — 3D Baskı, Tarama ve Çizim</title>
+  <meta name="description" content="STL/OBJ dosyanızı yükleyin, anında fiyat alın. Profesyonel 3D baskı, 3D tarama ve teknik çizim hizmetleri.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST BAR -->
+  <header class="topbar">
+    <a class="brand" href="#hero">
+      <span class="brand-mark" aria-hidden="true"></span>
+      3d<span class="brand-accent">hizmetler</span>
+    </a>
+    <nav class="topnav" aria-label="Site içi gezinme">
+      <a href="#hizmetler" data-navlink="services">Hizmetler</a>
+      <a href="#viewer" data-navlink="viewer">3D Önizleme</a>
+      <a href="#fiyat" data-navlink="pricing">Fiyatlandırma</a>
+      <a href="#galeri" data-navlink="gallery">Galeri</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/905438235700" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.2-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .6-.2 1.1Z"/></svg>
+      WhatsApp
+    </a>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <p class="gcode">; 3DHIZMETLER v1.0 — BASKIYA HAZIR</p>
+      <h1 class="hero-title">
+        <span class="layer-stack" data-text="Dijitalden">Dijitalden</span>
+        <span class="layer-stack accent" data-text="gerçeğe.">gerçeğe.</span>
+      </h1>
+      <p class="hero-sub">STL veya OBJ dosyanızı gönderin; hacmini hesaplayalım, malzemesini seçelim, katman katman üretelim. 3D baskı, 3D tarama ve teknik çizimde tek adres.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="https://wa.me/905438235700?text=Merhaba%2C%203D%20baskı%20hizmeti%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.2-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .6-.2 1.1Z"/></svg>
+          WhatsApp ile Hemen Ulaşın
+        </a>
+        <a class="btn btn-ghost" href="#viewer" data-navlink="viewer">Dosyamı Önizle</a>
+      </div>
+      <div class="hero-specs">
+        <div class="spec"><span class="spec-k">MALZEME</span><span class="spec-v">PLA · ABS · PETG · Reçine</span></div>
+        <div class="spec"><span class="spec-k">FORMAT</span><span class="spec-v">.STL · .OBJ</span></div>
+        <div class="spec"><span class="spec-k">TESLİMAT</span><span class="spec-v">Türkiye geneli kargo</span></div>
+      </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section id="hizmetler" class="section" data-module="services">
+      <p class="gcode">; HIZMETLER</p>
+      <h2 class="section-title">Üç hizmet, tek atölye</h2>
+      <div class="cards">
+        <article class="card" data-module="servicePrint">
+          <div class="card-glyph" aria-hidden="true">▤</div>
+          <h3>3D Baskı</h3>
+          <p>FDM ve reçine teknolojileriyle prototipten seri parçaya. Doluluk oranı ve malzeme seçimini siz yapın, fiyatı anında görün.</p>
+          <p class="card-meta">PLA · ABS · PETG · SLA Reçine</p>
+        </article>
+        <article class="card" data-module="serviceScan">
+          <div class="card-glyph" aria-hidden="true">◬</div>
+          <h3>3D Tarama</h3>
+          <p>Elinizdeki fiziksel parçayı yüksek hassasiyetle dijital modele dönüştürüyoruz. Tersine mühendislik ve arşivleme için ideal.</p>
+          <p class="card-meta">Nokta bulutu · Mesh · CAD dönüşümü</p>
+        </article>
+        <article class="card" data-module="serviceDraw">
+          <div class="card-glyph" aria-hidden="true">⟁</div>
+          <h3>Teknik Çizim</h3>
+          <p>Eskizden üretime hazır modele: parçanızın 3D modelini ve teknik resmini standartlara uygun olarak çiziyoruz.</p>
+          <p class="card-meta">SolidWorks · Fusion 360 · 2D Teknik Resim</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3D VIEWER (Modül 2 yer tutucusu) -->
+    <section id="viewer" class="section" data-module="viewer">
+      <p class="gcode">; 3D ONIZLEME</p>
+      <h2 class="section-title">Modelinizi tarayıcıda inceleyin</h2>
+
+      <div class="viewer-wrap">
+        <label class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept=".stl,.obj" hidden>
+          <span class="drop-icon" aria-hidden="true">⭱</span>
+          <strong>.STL veya .OBJ dosyanızı buraya sürükleyin</strong>
+          <span>veya tıklayıp seçin (en fazla 100 MB)</span>
+          <span class="gcode">; DOSYANIZ SUNUCUYA GONDERILMEZ — ANALIZ TARAYICINIZDA YAPILIR</span>
+        </label>
+        <p class="viewer-error" id="viewerError" role="alert"></p>
+        <div class="viewer-canvas" id="viewerCanvasHost" aria-label="3D model görüntüleyici"></div>
+        <div class="hero-specs model-stats" id="modelStats"></div>
+      </div>
+    </section>
+
+    <!-- FİYATLANDIRMA (Modül 2 yer tutucusu) -->
+    <section id="fiyat" class="section" data-module="pricing">
+      <p class="gcode">; FIYATLANDIRMA</p>
+      <h2 class="section-title">Şeffaf, anlık fiyat</h2>
+
+      <div class="pricing-panel" id="pricingPanel">
+        <p class="pricing-hint">Fiyat görmek için yukarıdaki alana bir <strong>.STL</strong> veya <strong>.OBJ</strong> dosyası yükleyin.</p>
+
+        <div class="pricing-body">
+          <div class="pricing-row">
+            <span class="pricing-label gcode">; MALZEME</span>
+            <div class="chips" id="materialChoices"></div>
+          </div>
+          <div class="pricing-row" id="infillRow">
+            <span class="pricing-label gcode">; DOLULUK ORANI</span>
+            <div class="chips" id="infillChoices"></div>
+          </div>
+          <p class="resin-note" id="resinNote" style="display:none">Reçine baskıda doluluk oranı uygulanmaz; fiyata ~%20 destek malzemesi payı dahildir.</p>
+
+          <div class="price-display">
+            <span class="gcode">; TAHMINI FIYAT</span>
+            <span class="price-value" id="priceValue">—</span>
+            <span class="price-detail" id="priceDetail"></span>
+          </div>
+
+          <p class="price-disclaimer">Bu tutar ön bilgilendirme amaçlıdır. Kesin fiyat, dosyanız tarafımıza ulaştığında teyit edilerek bildirilir.</p>
+
+          <a class="btn btn-wa" id="orderWaBtn" href="https://wa.me/905438235700" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.2-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .6-.2 1.1Z"/></svg>
+            Bu Fiyatla Sipariş Görüş
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERİ -->
+    <section id="galeri" class="section" data-module="gallery">
+      <p class="gcode">; GALERI</p>
+      <h2 class="section-title">Atölyeden çıkanlar</h2>
+      <div class="gallery-grid" id="galleryGrid"><!-- gallery.json'dan doldurulur --></div>
+    </section>
+
+    <!-- İŞ ORTAKLARI -->
+    <section id="ortaklar" class="section" data-module="partners">
+      <p class="gcode">; IS ORTAKLARI</p>
+      <h2 class="section-title">Birlikte ürettiklerimiz</h2>
+      <div class="partners-strip" id="partnersStrip"><!-- partners.json'dan doldurulur --></div>
+    </section>
+
+    <!-- İLETİŞİM / SİPARİŞ ÖN FORMU -->
+    <section id="iletisim" class="section section-contact">
+      <p class="gcode">; ILETISIM</p>
+      <h2 class="section-title">Projenizi anlatın</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-row">
+          <label>Ad Soyad
+            <input type="text" name="name" required autocomplete="name" placeholder="Adınız Soyadınız">
+          </label>
+          <label>Telefon
+            <input type="tel" name="phone" required autocomplete="tel" placeholder="05xx xxx xx xx">
+          </label>
+        </div>
+        <label>E-posta
+          <input type="email" name="email" required autocomplete="email" placeholder="ornek@eposta.com">
+        </label>
+        <label>Proje notu
+          <textarea name="note" rows="4" placeholder="Parça adedi, malzeme tercihi, teslim tarihi..."></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="kvkk" required>
+          <span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum ve kabul ediyorum.</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="ip" required>
+          <span>Yüklediğim/ileteceğim dosyaların fikri mülkiyet haklarına sahip olduğumu onaylıyorum.</span>
+        </label>
+        <button type="button" class="btn btn-primary" id="contactSubmit">Talebi Gönder</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> 3dhizmetler · <a href="kvkk.html">KVKK Aydınlatma Metni</a></p>
+    <p class="gcode">; PROGRAM SONU — M84</p>
+  </footer>
+
+  <!-- YÜZEN WHATSAPP BUTONU -->
+  <a class="wa-float" href="https://wa.me/905438235700" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişime geçin">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.8-4.2-.2-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .6-.2 1.1Z"/></svg>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
